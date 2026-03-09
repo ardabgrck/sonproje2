@@ -1,0 +1,57 @@
+@model List<sonproje.Models.Kategori>
+
+@{
+    ViewData["Title"] = "Kategoriler";
+}
+
+<h2>📂 Kategoriler</h2>
+
+<!-- Yeni Kategori Ekleme Formu -->
+<form asp-action="Create" method="post" class="mb-4">
+    <input type="text" name="Ad" placeholder="Kategori adı" class="form-control mb-2" required />
+    <textarea name="Aciklama" placeholder="Açıklama" class="form-control mb-2"></textarea>
+    <button type="submit" class="btn btn-primary">Ekle</button>
+</form>
+
+<!-- Kategori Listesi -->
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>#</th>
+            <th>Ad</th>
+            <th>Açıklama</th>
+            <th>Oluşturulma Tarihi</th>
+            <th>Güncellenme Tarihi</th>
+            <th>Aktif Mi?</th>
+            <th>İşlemler</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model != null && Model.Count > 0)
+        {
+            int i = 1;
+            foreach (var k in Model)
+            {
+                <tr>
+                    <td>@i</td>
+                    <td>@k.Ad</td>
+                    <td>@k.Aciklama</td>
+                    <td>@k.OlusturmaTarihi?.ToString("dd.MM.yyyy HH:mm")</td>
+                    <td>@k.GuncellemeTarihi?.ToString("dd.MM.yyyy HH:mm")</td>
+                    <td>@(k.AktifMi ? "Evet" : "Hayır")</td>
+                    <td>
+                        <a asp-action="Edit" asp-route-id="@k.Id" class="btn btn-sm btn-warning">Düzenle</a>
+                        <a asp-action="Delete" asp-route-id="@k.Id" class="btn btn-sm btn-danger">Sil</a>
+                    </td>
+                </tr>
+                i++;
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="7" class="text-center">Kategori bulunamadı.</td>
+            </tr>
+        }
+    </tbody>
+</table>

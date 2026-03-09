@@ -1,0 +1,85 @@
+﻿
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Kütüphane Yönetim</title>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+
+    <style>
+        body {
+            background-color: #f4f6f9;
+        }
+
+        .sidebar {
+            height: 100vh;
+            background: #2c3e50;
+            color: white;
+            position: fixed;
+            width: 250px;
+        }
+
+        .sidebar h4{
+            padding:20px;
+            text-align:center;
+            border-bottom:1px solid rgba(255,255,255,0.1);
+        }
+
+        .sidebar a {
+            color: white;
+            text-decoration: none;
+            display: block;
+            padding: 15px 20px;
+        }
+
+        .sidebar a:hover {
+            background: #34495e;
+        }
+
+        .navbar {
+            margin-left: 250px;
+        }
+
+        .content {
+            margin-left: 250px;
+            padding: 25px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <h4>📚 Kütüphane</h4>
+
+        <a asp-controller="Home" asp-action="Index">🏠 Ana Sayfa</a>
+        <a asp-controller="Kitap" asp-action="Index">📖 Kitaplar</a>
+        <a asp-controller="Members" asp-action="Index">👤 Üyeler</a>
+        <a asp-controller="Borrow" asp-action="Index">📦 Ödünç İşlemleri</a>
+        <a asp-controller="Kategori" asp-action="Index">📂 Kategoriler</a>
+        <a asp-controller="Home" asp-action="Privacy">⚙️ Ayarlar</a>
+    </div>
+
+    <!-- Top Navbar -->
+    <nav class="navbar navbar-light bg-white shadow-sm">
+        <div class="container-fluid">
+            <span class="navbar-brand mb-0 h5">Kütüphane Yönetim Paneli</span>
+        </div>
+    </nav>
+
+    <!-- Page Content -->
+    <div class="content">
+        <main role="main">
+            @RenderBody()
+        </main>
+    </div>
+
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+</html> 

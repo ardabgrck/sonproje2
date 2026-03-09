@@ -1,0 +1,78 @@
+@model List<sonproje.Models.Kitap>
+
+@{
+    ViewData["Title"] = "Kitaplar";
+}
+
+<h2>📖 Kitaplar</h2>
+
+<!-- Yeni Kitap Ekleme Formu -->
+<div class="card mb-4 p-3 shadow-sm">
+    <h5>Yeni Kitap Ekle</h5>
+    <form asp-action="Create" method="post">
+        <div class="row g-2">
+            <div class="col-md-3">
+                <input name="Ad" class="form-control" placeholder="Kitap Adı" required />
+            </div>
+            <div class="col-md-3">
+                <input name="Yazar" class="form-control" placeholder="Yazar" required />
+            </div>
+            <div class="col-md-2">
+                <input name="sayfaSayisi" type="number" class="form-control" placeholder="Sayfa Sayısı" required />
+            </div>
+            <div class="col-md-3">
+                <select name="KategoriId" class="form-select" required>
+    <option value="" disabled selected>Seçiniz</option>
+    @foreach (var cat in ViewBag.Kategoriler)
+    {
+        <option value="@cat.Id">@cat.Ad</option>
+    }
+</select>
+            </div>
+            <div class="col-md-1">
+                <button type="submit" class="btn btn-primary w-100">Ekle</button>
+            </div>
+        </div>
+    </form>
+</div>
+
+<!-- Kitap Listesi -->
+<table class="table table-striped shadow-sm">
+    <thead class="table-light">
+        <tr>
+            <th>#</th>
+            <th>Ad</th>
+            <th>Yazar</th>
+            <th>Kategori</th>
+            <th>Sayfa</th>
+            <th>İşlemler</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model != null && Model.Count > 0)
+        {
+            int i = 1;
+            foreach (var k in Model)
+            {
+                <tr>
+                    <td>@i</td>
+                    <td>@k.Ad</td>
+                    <td>@k.Yazar</td>
+                    <td>@k.Kategori?.Ad</td>
+                    <td>@k.sayfaSayisi</td>
+                    <td>
+                        <a asp-action="Delete" asp-route-id="@k.Id" class="btn btn-sm btn-danger"
+                           onclick="return confirm('Silmek istediğine emin misin?');">Sil</a>
+                    </td>
+                </tr>
+                i++;
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="6" class="text-center">Kitap bulunamadı.</td>
+            </tr>
+        }
+    </tbody>
+</table>
